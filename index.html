@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="ka">
+<head>
+    <meta charset="UTF-8">
+    <title>დასწრების აღრიცხვა</title>
+    <style>
+        body { background-color: #f0f2f5; font-family: sans-serif; text-align: center; margin: 0; padding: 20px; }
+        .container { display: flex; flex-wrap: wrap; justify-content: center; gap: 15px; max-width: 1400px; margin: 0 auto; }
+        
+        .student-card {
+            width: 180px;
+            height: 220px;
+            background: white;
+            border: 2px solid #ddd;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.2s;
+            padding: 5px;
+            box-sizing: border-box;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            position: relative;
+        }
+
+        .student-card img { 
+            width: 100%; 
+            height: 160px; 
+            object-fit: contain; /* აქ გასწორდა - სურათი სრულად გამოჩნდება */
+            background-color: #f8f8f8;
+            border-radius: 8px; 
+            pointer-events: none; 
+        }
+        
+        .student-card p { 
+            margin: 10px 0 0 0; 
+            font-size: 14px; 
+            font-weight: bold; 
+            pointer-events: none; 
+            white-space: nowrap; 
+            overflow: hidden; 
+            text-overflow: ellipsis; 
+            width: 90%;
+        }
+
+        .absent {
+            border-color: #e74c3c !important;
+            background-color: #ffe6e6;
+        }
+    </style>
+</head>
+<body>
+
+    <h2>კლასის დასწრების აღრიცხვა</h2>
+    <div class="container" id="gallery"></div>
+
+    <script>
+        const studentNames = [
+ "საბაა", "ნიააა", "ტეეე", "ჯკსკ", "ჯდანხა", 
+            "ოოკსს", "ჯსხნს", "ჯსნსდკ", "ჯსჯსს", "ნცნხხხ", 
+            "ოლდსს", "ცნცცსნსს", "პკსლა", "ჯჯაა", "ააცც", 
+            "ქქაა", "წწაა", "წწსს", "რრფფ", "გგვვ"
+        ];
+
+        const gallery = document.getElementById('gallery');
+        studentNames.forEach(name => {
+            const card = document.createElement('div');
+            card.className = 'student-card';
+            card.onclick = function() { this.classList.toggle('absent'); };
+            card.innerHTML = `
+                <img src="${name}.jpg" alt="${name}" onerror="this.src='https://via.placeholder.com/160x160?text=No+Photo'">
+                <p>${name}</p>
+            `;
+            gallery.appendChild(card);
+        });
+    </script>
+</body>
+</html>
